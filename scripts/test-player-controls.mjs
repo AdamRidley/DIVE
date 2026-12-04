@@ -458,8 +458,14 @@ try {
   await setVolume(0.6);
   assert.equal(await volumeButton.getAttribute('aria-pressed'), 'false');
   await player.locator('[aria-controls="settings-drawer"]').click();
+  const sourceLink = player.locator('#settings-drawer h3 a');
+  assert.equal(await sourceLink.getAttribute('href'), 'https://github.com/AdamRidley/DIVE',
+    'The settings heading links to the player repository');
+  assert.equal(await sourceLink.getAttribute('target'), '_blank');
+  assert.equal((await sourceLink.textContent()).trim(), 'DIVE - Settings',
+    'The settings heading names the player and links to its source');
   const downloadEvent = page.waitForEvent('download');
-  await player.locator('#settings-drawer a').click();
+  await player.locator('#settings-drawer a[download]').click();
   assert.equal((await downloadEvent).suggestedFilename(), 'fixture.txt');
   await page.keyboard.press('Escape');
   await player.evaluate(element => {
@@ -470,12 +476,12 @@ try {
     element.setLanguage('en');
   });
   await player.locator('[aria-controls="settings-drawer"]').click();
-  assert.equal(await player.locator('#settings-drawer a').count(), 1,
+  assert.equal(await player.locator('#settings-drawer > a').count(), 1,
     'Valid links for the active language should remain visible');
   await page.keyboard.press('Escape');
   await player.evaluate(element => element.setLanguage('cy'));
   await player.locator('[aria-controls="settings-drawer"]').click();
-  assert.equal(await player.locator('#settings-drawer a').count(), 0,
+  assert.equal(await player.locator('#settings-drawer > a').count(), 0,
     'An invalid inactive-language link must not break the story or render an unsafe href');
   assert.equal(await player.evaluate(element => element.storyError), false);
   assert.ok(warnings.some(warning => warning.includes('Skipping invalid settings link for cy')),

@@ -27,6 +27,9 @@ export function registerTool(name: string, adapterClass: new () => IAdapter) {
   toolRegistry[name] = adapterClass;
 }
 
+/** Where the settings drawer's heading links: the player's own repository. */
+export const DIVE_SOURCE_URL = 'https://github.com/AdamRidley/DIVE';
+
 interface PreparedTool {
   container: HTMLElement;
   adapter: IAdapter | null;
@@ -266,6 +269,21 @@ export class DiveVideo extends LitElement {
       letter-spacing: 0.06em;
       text-transform: uppercase;
       opacity: 0.7;
+    }
+    .drawer h3 a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+      padding-bottom: 1px;
+    }
+    .drawer h3 a:hover,
+    .drawer h3 a:focus-visible {
+      opacity: 1;
+      border-bottom-color: var(--dive-chrome-fg, #fff);
+    }
+    .drawer h3 a:focus-visible {
+      outline: 2px solid var(--dive-chrome-fg, #fff);
+      outline-offset: 2px;
     }
     .drawer button,
     .drawer label,
@@ -1921,7 +1939,8 @@ export class DiveVideo extends LitElement {
       this.chaptersOpen = false;
       this.languagesOpen = false;
       this.resetUIHideTimer();
-      void this.updateComplete.then(() => this.renderRoot.querySelector<HTMLElement>('.settings select, .settings input, .settings a')?.focus());
+      void this.updateComplete.then(() => this.renderRoot
+        .querySelector<HTMLElement>('.settings select, .settings input, .settings a:not(.source-link)')?.focus());
     }
   };
 
@@ -2629,7 +2648,8 @@ export class DiveVideo extends LitElement {
         </button>
       ${hasSettings && this.settingsOpen ? html`
         <div class="drawer settings" part="settings" id="settings-drawer" role="region" aria-label=${ui.settings}>
-          <h3>${ui.settings}</h3>
+          <h3><a class="source-link" href=${DIVE_SOURCE_URL} target="_blank" rel="noopener noreferrer"
+            title="DIVE on GitHub">DIVE - ${ui.settings}</a></h3>
           ${showUiModeSetting ? html`
             <label class="setting-select">
               <span>${ui.playerLayout}</span>
