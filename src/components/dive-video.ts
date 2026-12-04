@@ -27,8 +27,11 @@ export function registerTool(name: string, adapterClass: new () => IAdapter) {
   toolRegistry[name] = adapterClass;
 }
 
-/** Where the settings drawer's heading links: the player's own repository. */
-export const DIVE_SOURCE_URL = 'https://github.com/AdamRidley/DIVE';
+/**
+ * Where the settings drawer's heading links. Fixed on purpose: this repository is the
+ * original player, so the source link is not host-configurable.
+ */
+const DIVE_SOURCE_URL = 'https://github.com/AdamRidley/DIVE';
 
 interface PreparedTool {
   container: HTMLElement;

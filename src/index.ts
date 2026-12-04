@@ -1,4 +1,4 @@
-export { DiveVideo, registerTool, DIVE_SOURCE_URL } from './components/dive-video';
+export { DiveVideo, registerTool } from './components/dive-video';
 export { configurePlayer as configure } from './core/config';
 export type { PlayerDefaults } from './core/config';
 export { Sequencer } from './core/Sequencer';
