@@ -1,7 +1,7 @@
 {
   "name": "dive-video",
   "version": "1.10.0",
-  "description": "DIVE is a framework for creating Interruptible Narrative Visualizations (INV). A <dive-video> web component that bridges curated data stories and interactive exploration.",
+  "description": "DIVE is a framework for creating Interactive Narrative Visualizations (INV). A <dive-video> web component that bridges curated data stories and interactive exploration.",
   "type": "module",
   "main": "./dist/dive.js",
   "module": "./dist/dive.js",

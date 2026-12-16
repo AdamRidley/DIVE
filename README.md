@@ -1,6 +1,6 @@
-# DIVE (Directed Interactive Video/Visualisation Experience)
+# DIVE (Directed Interactive Visualisation Experience)
 
-DIVE is a framework for creating "Interruptible Narrative Visualizations (INV)." It bridges the gap between curated, author-driven data stories (like videos) and user-driven exploratory tools (like interactive dashboards).
+DIVE is a framework for creating "Interactive Narrative Visualizations (INV)." It bridges the gap between curated, author-driven data stories (like videos) and user-driven exploratory tools (like interactive dashboards).
 
 ## Core Concept
 

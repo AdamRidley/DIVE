@@ -1,6 +1,6 @@
 # DIVE
 
-Interruptible Narrative Visualization framework. A Lit web component (`<dive-video>`) plays a JSON story against pluggable visualization adapters. Pause = explore the live tool; play = snap back to the sequencer’s virtual state.
+Interactive Narrative Visualization framework. A Lit web component (`<dive-video>`) plays a JSON story against pluggable visualization adapters. Pause = explore the live tool; play = snap back to the sequencer’s virtual state.
 
 This is a library + demo monorepo, not an app server. Do not treat `examples/` as the package.
 
