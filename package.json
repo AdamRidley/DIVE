@@ -22,6 +22,9 @@
     "DIVE-framework-spec.md"
   ],
   "sideEffects": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run typecheck",

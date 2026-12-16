@@ -18,6 +18,8 @@ For full technical details, see the [DIVE Framework Specification](DIVE-framewor
 
 ## Install
 
+Requires Node.js 22 or newer (the test suites use Node's TypeScript type stripping).
+
 ```bash
 npm install dive-video
 ```
